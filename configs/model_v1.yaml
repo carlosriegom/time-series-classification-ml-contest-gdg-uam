@@ -1,0 +1,14 @@
+# Model v1 (experiment 20261110-features-v1): shortcut-free features (tsclf.features.v1) + MLP.
+# Train and export with `uv run python scripts/train_v1.py --config configs/model_v1.yaml`.
+model: v1
+features: v1
+hidden: 64
+seed: 0
+split_seed: 0                        # tsclf.data.splits.calib_split
+shift_config: configs/shift_v1.yaml
+train_copies:                        # besides the clean copy (channel swaps undone)
+  - {noise_factor: 0.6, seed: 301}   # the two noise levels bracket the one of val_shifted
+  - {noise_factor: 1.4, seed: 302}
+decision:                            # same procedure as experiment 20261110-decision-bias-v1
+  shift_seeds: [101, 102, 103, 104, 105]
+  t_bar_us: 45.0

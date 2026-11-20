@@ -1,0 +1,51 @@
+{
+  "label": "local",
+  "date": "2026-11-09T20:58:31",
+  "git_sha": "4b249b1fb5f8e687f9bde418502bb700f61103a3",
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M3",
+    "n_cpus": 8,
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "numba": "0.64.0",
+    "threads_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "suite": {
+    "empty_python_call": {
+      "n_calls": 20000,
+      "mean_us": 0.04162049999999999,
+      "p50_us": 0.042,
+      "p99_us": 0.084,
+      "max_us": 2.5,
+      "repeats": 5
+    },
+    "numpy_mean_4x256": {
+      "n_calls": 20000,
+      "mean_us": 2.57623475,
+      "p50_us": 2.583,
+      "p99_us": 3.083,
+      "max_us": 86.916,
+      "repeats": 5
+    },
+    "numba_nan_mean_4x256": {
+      "n_calls": 20000,
+      "mean_us": 1.3860569,
+      "p50_us": 1.375,
+      "p99_us": 1.75,
+      "max_us": 43.959,
+      "repeats": 5
+    },
+    "numba_100_trees_depth6": {
+      "n_calls": 20000,
+      "mean_us": 1.6446763,
+      "p50_us": 1.625,
+      "p99_us": 2.041,
+      "max_us": 38.0,
+      "repeats": 5
+    }
+  }
+}

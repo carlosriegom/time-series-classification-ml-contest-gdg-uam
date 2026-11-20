@@ -1,0 +1,51 @@
+{
+  "label": "colab",
+  "date": "2026-11-10T18:07:19",
+  "git_sha": "73d4cd4c7729eebaed7cc7d91ba1979f752c8856",
+  "environment": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "n_cpus": 2,
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "numba": "0.64.0",
+    "threads_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "suite": {
+    "empty_python_call": {
+      "n_calls": 20000,
+      "mean_us": 0.14804245000000002,
+      "p50_us": 0.14,
+      "p99_us": 0.2050099999999984,
+      "max_us": 21.779,
+      "repeats": 5
+    },
+    "numpy_mean_4x256": {
+      "n_calls": 20000,
+      "mean_us": 9.863743549999999,
+      "p50_us": 9.076,
+      "p99_us": 23.494199999999967,
+      "max_us": 255.249,
+      "repeats": 5
+    },
+    "numba_nan_mean_4x256": {
+      "n_calls": 20000,
+      "mean_us": 2.2447985,
+      "p50_us": 2.035,
+      "p99_us": 4.120019999999997,
+      "max_us": 56.879,
+      "repeats": 5
+    },
+    "numba_100_trees_depth6": {
+      "n_calls": 20000,
+      "mean_us": 7.04131115,
+      "p50_us": 6.7195,
+      "p99_us": 13.797059999999991,
+      "max_us": 179.796,
+      "repeats": 5
+    }
+  }
+}

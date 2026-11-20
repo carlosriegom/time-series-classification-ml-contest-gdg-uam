@@ -1,0 +1,84 @@
+{
+  "id": "20261120-distill-repro",
+  "date": "2026-11-20",
+  "purpose": "re-run of the delivered model's distillation (README section 9) on another machine than the one that trained the delivered teachers (Windows); exploratory, no decision attached",
+  "machine": "macos-apple-m3",
+  "command": "uv run python scripts/alt_distill.py --config configs/alt_v7e_ref.yaml --arms B5 --student-seeds 0 --export-arm B5 --export <folder>",
+  "teachers_note": "five seeds of V7e's recipe trained on this machine (12 Nov, loaded from the local cache data/cache; sklearn's MLP is deterministic for a seed on a given machine)",
+  "dev": {
+    "teachers": [
+      {
+        "seed": 0,
+        "Q": 0.5588,
+        "auc_6v7": 0.816,
+        "epochs": 49
+      },
+      {
+        "seed": 1,
+        "Q": 0.5442,
+        "auc_6v7": 0.8,
+        "epochs": 24
+      },
+      {
+        "seed": 2,
+        "Q": 0.5575,
+        "auc_6v7": 0.813,
+        "epochs": 37
+      },
+      {
+        "seed": 3,
+        "Q": 0.5541,
+        "auc_6v7": 0.804,
+        "epochs": 33
+      },
+      {
+        "seed": 4,
+        "Q": 0.5576,
+        "auc_6v7": 0.812,
+        "epochs": 46
+      }
+    ],
+    "ensemble_Q": 0.5795,
+    "teacher_mean_Q": 0.5544,
+    "ensemble_ratio": 1.0452,
+    "student_seed0": {
+      "Q": 0.5629,
+      "auc_6v7": 0.813,
+      "auc_0v3": 0.95,
+      "epochs": 100,
+      "fit_s": 54
+    },
+    "delivered_student_Q": 0.5669
+  },
+  "val_shifted": {
+    "delivered": {
+      "accuracy": 0.8631,
+      "Q": 0.5676,
+      "a_k": [
+        0.8008,
+        0.9929,
+        0.9018,
+        0.8426,
+        0.9595,
+        0.9642,
+        0.6961,
+        0.6793
+      ]
+    },
+    "reproduced": {
+      "accuracy": 0.8643,
+      "Q": 0.5706,
+      "a_k": [
+        0.7767,
+        0.9918,
+        0.9183,
+        0.8749,
+        0.9541,
+        0.9647,
+        0.6685,
+        0.7036
+      ]
+    }
+  },
+  "note": "val_shifted read for this record only (no decision attached); kernel_options as exported (without fast_repair, which is bit-identical on this platform)"
+}

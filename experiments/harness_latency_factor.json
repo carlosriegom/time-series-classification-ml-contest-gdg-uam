@@ -1,0 +1,70 @@
+{
+  "model": "ratio(t_bench) interpolated in log(t_bench); constant outside the range",
+  "bench_us": [
+    1.7594892,
+    30.6246625,
+    304.55309035
+  ],
+  "ratio": [
+    1.3180425262059012,
+    1.2123067304007025,
+    1.0263730271011868
+  ],
+  "valid_bench_range_us": [
+    1.7594892,
+    304.55309035
+  ],
+  "points": [
+    {
+      "probe_reps": 1,
+      "bench_mean_us": 1.7594892,
+      "bench_repeat_means_us": [
+        1.7403614,
+        1.75587085,
+        1.7594892,
+        1.7682048,
+        1.7695134000000001
+      ],
+      "harness_mean_us": [
+        2.1883656,
+        2.4497975800000003
+      ],
+      "ratio": 1.3180425262059012
+    },
+    {
+      "probe_reps": 20,
+      "bench_mean_us": 30.6246625,
+      "bench_repeat_means_us": [
+        31.066241150000003,
+        30.555428650000003,
+        30.5986397,
+        31.52752455,
+        30.6246625
+      ],
+      "harness_mean_us": [
+        38.03889564,
+        36.21407329
+      ],
+      "ratio": 1.2123067304007025
+    },
+    {
+      "probe_reps": 200,
+      "bench_mean_us": 304.55309035,
+      "bench_repeat_means_us": [
+        306.04223959999996,
+        304.526366,
+        304.5766715,
+        304.55309035,
+        303.93843485
+      ],
+      "harness_mean_us": [
+        312.8950143149924,
+        312.2751401961091
+      ],
+      "ratio": 1.0263730271011868
+    }
+  ],
+  "probe": "baselines/probes/numba_work/model.py",
+  "source": "file:data/train_100k.npz",
+  "measured_on": "local; repeat in Colab"
+}

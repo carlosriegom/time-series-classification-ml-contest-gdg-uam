@@ -1,0 +1,112 @@
+{
+  "note": "Transcription of a screenshot sent by the user (2-decimal latencies as printed). Session of the official contest notebook (ml-contest-materials colab.ipynb) on AMD EPYC 7B12, our repo cloned at /content/submission-check and checked out at aa9e056 (main with fast_repair); A/B cell written for this session: harness.py evaluate --runs 1 --source file:data/train_100k.npz --set max_scored_samples=30000, 5 rounds, order alternating. A first attempt ran on a stale clone (0df450d, both arms = B5 without fast_repair) and was stopped after round 0 (B5 17.74 us); it is not used.",
+  "repo": "(private development repository; git_sha refers to it)",
+  "git_sha": "aa9e056",
+  "date": "2026-11-12 (≈ 02:55 CET)",
+  "cpu": "AMD EPYC 7B12 (Zen 2, Rome)",
+  "latency_ab": [
+    {
+      "model": "baselines/alt_distill_b5/model.py",
+      "arm": "B5",
+      "round": 0,
+      "latency_mean_us": 17.38,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "arm": "B5+fr",
+      "round": 0,
+      "latency_mean_us": 15.86,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "arm": "B5+fr",
+      "round": 1,
+      "latency_mean_us": 15.57,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/alt_distill_b5/model.py",
+      "arm": "B5",
+      "round": 1,
+      "latency_mean_us": 17.98,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/alt_distill_b5/model.py",
+      "arm": "B5",
+      "round": 2,
+      "latency_mean_us": 17.43,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "arm": "B5+fr",
+      "round": 2,
+      "latency_mean_us": 15.43,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "arm": "B5+fr",
+      "round": 3,
+      "latency_mean_us": 15.74,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/alt_distill_b5/model.py",
+      "arm": "B5",
+      "round": 3,
+      "latency_mean_us": 17.2,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/alt_distill_b5/model.py",
+      "arm": "B5",
+      "round": 4,
+      "latency_mean_us": 17.91,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "arm": "B5+fr",
+      "round": 4,
+      "latency_mean_us": 15.92,
+      "accuracy_all": 0.8909,
+      "status": "ok"
+    }
+  ],
+  "ratios_fr_over_b5": [
+    0.913,
+    0.866,
+    0.886,
+    0.915,
+    0.889
+  ],
+  "ratio_mean": 0.8937,
+  "official_colab_ipynb": {
+    "model": "/content/submission-check/model.py (aa9e056)",
+    "runs": 3,
+    "failed_runs": 0,
+    "score_per_run": [
+      70.419,
+      70.419,
+      70.419
+    ],
+    "n_scored": 100000,
+    "end_reason": "stream_exhausted",
+    "mean_accuracy_all": 0.8888,
+    "mean_latency_s": 1.598e-05
+  },
+  "ratios_note": "Ratios and mean as printed by the cell (full-precision latencies); recomputed from the 2-decimal latencies above they give 0.885 for round 2 and a mean of 0.8936."
+}

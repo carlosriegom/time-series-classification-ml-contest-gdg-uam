@@ -1,0 +1,506 @@
+{
+  "id": "20261110-latency-kernel",
+  "date": "2026-11-10T23:34:28",
+  "git_sha": "8bdd19175d33e6d7d0fd5f2e5ff2da4a16a1cfd9",
+  "git_dirty": false,
+  "branch": "exp/20261110-latency-kernel",
+  "kind": "model",
+  "hypothesis": "a cheaper NaN/spike fill, a row-wise output layer and float32 weights cut the Colab harness latency without changing any prediction",
+  "prereg": "experiments/prereg/20261110-latency-kernel.md",
+  "config": {
+    "model": "model.py",
+    "datasets": [
+      "val_shifted",
+      "val"
+    ],
+    "n_bench": 20000
+  },
+  "metrics": {
+    "score_hat": 174.88082042618143,
+    "score_hat_ci": [
+      149.3229914357227,
+      202.7302233664917
+    ],
+    "score_hat_by_n_max": {
+      "colab_wall_clock": 174.88082042618143,
+      "cap_10M": 174.88082042618143,
+      "colab_2x_overhead": 172.30841411388155
+    },
+    "primary_dataset": "val_shifted",
+    "min_class_acc": 0.4955533596837945,
+    "min_T_k": 40.473395097116246,
+    "a_k": [
+      0.67636,
+      0.98646,
+      0.90463,
+      0.64079,
+      0.92577,
+      0.91492,
+      0.49555,
+      0.5542
+    ],
+    "latency_local_us": {
+      "n_calls": 100000,
+      "mean_us": 5.9704418,
+      "p50_us": 5.959,
+      "p99_us": 6.875,
+      "max_us": 42.75,
+      "hist_edges_us": [
+        5.25,
+        5.3319,
+        5.415,
+        5.4995,
+        5.5853,
+        5.6724,
+        5.7608,
+        5.8507,
+        5.9419,
+        6.0346,
+        6.1287,
+        6.2243,
+        6.3214,
+        6.42,
+        6.5201,
+        6.6218,
+        6.7251,
+        6.83,
+        6.9365,
+        7.0447,
+        7.1546,
+        7.2661,
+        7.3795,
+        7.4946,
+        7.6115,
+        7.7302,
+        7.8507,
+        7.9732,
+        8.0975,
+        8.2238,
+        8.3521,
+        8.4823,
+        8.6146,
+        8.749,
+        8.8854,
+        9.024,
+        9.1648,
+        9.3077,
+        9.4529,
+        9.6003,
+        9.75
+      ],
+      "hist_counts": [
+        406,
+        240,
+        1283,
+        5365,
+        3678,
+        12022,
+        8552,
+        10378,
+        18374,
+        15891,
+        10500,
+        7909,
+        3562,
+        373,
+        129,
+        166,
+        110,
+        165,
+        189,
+        120,
+        152,
+        130,
+        53,
+        51,
+        24,
+        19,
+        10,
+        7,
+        8,
+        6,
+        0,
+        2,
+        1,
+        2,
+        5,
+        2,
+        4,
+        2,
+        5,
+        105
+      ],
+      "pooled_mean_us": 5.97716883,
+      "repeat_means_us": [
+        6.007649000000001,
+        5.9810792,
+        5.9704418,
+        5.962080299999999,
+        5.96459385
+      ],
+      "repeat_rel_sd": 0.003102312942127768,
+      "repeats": 5,
+      "calls_per_repeat": 20000,
+      "load_avg_1m": 3.58056640625,
+      "load_warning": false
+    },
+    "latency_colab_us": 29.902150294531058,
+    "latency_colab_us_additive": 29.143173365421614,
+    "score_hat_harness_additive": 177.14339840293482,
+    "machine": "macos-apple-m3",
+    "harness_ratio": 2.479220103659296,
+    "harness_ratio_source": "colab",
+    "harness_ratio_calibrated": true,
+    "harness_ratio_extrapolated": true,
+    "colab_factor": 2.0201371994184925,
+    "colab_factor_calibrated": true,
+    "n_max": 3895896.696138018,
+    "setup_s": 1.6347773340021376,
+    "data_versions": {
+      "val_shifted.npz": "e80d63bc5dbf5ef954788bb12f827d593e12cfd16b174ab504d26ea061a49895",
+      "val.npz": "f43cefc34f06cc0ac71b437cddcafab230aa7bbec4ca398cdd7e2d695c4dc61f",
+      "splits.npz": "126a3aaed19bfa9504a2f1334b0bc2b85a48c01be3312baa4f091b5e8ce02662",
+      "test_demo.npz": "849b32353252f2c609d3946aa816e3422946c66e097191c93291bccfd3c43e2e"
+    },
+    "datasets": {
+      "val_shifted": {
+        "n": 20006,
+        "score_hat": 174.88082042618143,
+        "score_hat_ci": [
+          149.3229914357227,
+          202.7302233664917
+        ],
+        "accuracy": 0.7760171948415475,
+        "a_k": [
+          0.67636,
+          0.98646,
+          0.90463,
+          0.64079,
+          0.92577,
+          0.91492,
+          0.49555,
+          0.5542
+        ],
+        "e_k": [
+          0.32364,
+          0.01354,
+          0.09537,
+          0.35921,
+          0.07423,
+          0.08508,
+          0.50445,
+          0.4458
+        ],
+        "T_k": [
+          130.4891,
+          478.5748,
+          357.8546,
+          107.3958,
+          386.852,
+          371.7855,
+          40.4734,
+          62.6199
+        ],
+        "min_class_acc": 0.4955533596837945,
+        "min_T_k": 40.473395097116246,
+        "n_failed": 0,
+        "n_abstain": 0,
+        "confusion": [
+          [
+            2163,
+            27,
+            106,
+            576,
+            43,
+            45,
+            136,
+            102,
+            0,
+            0
+          ],
+          [
+            24,
+            2769,
+            7,
+            6,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            74,
+            5,
+            2523,
+            56,
+            14,
+            8,
+            45,
+            64,
+            0,
+            0
+          ],
+          [
+            491,
+            7,
+            46,
+            1527,
+            34,
+            41,
+            110,
+            127,
+            0,
+            0
+          ],
+          [
+            62,
+            1,
+            12,
+            42,
+            2220,
+            43,
+            8,
+            10,
+            0,
+            0
+          ],
+          [
+            34,
+            0,
+            14,
+            51,
+            69,
+            2226,
+            29,
+            10,
+            0,
+            0
+          ],
+          [
+            103,
+            2,
+            39,
+            154,
+            17,
+            11,
+            1003,
+            695,
+            0,
+            0
+          ],
+          [
+            96,
+            1,
+            32,
+            153,
+            17,
+            11,
+            570,
+            1094,
+            0,
+            0
+          ]
+        ]
+      },
+      "val": {
+        "n": 20006,
+        "score_hat": 242.70992664052892,
+        "score_hat_ci": [
+          208.6318829210622,
+          283.1523080701151
+        ],
+        "accuracy": 0.8313006098170549,
+        "a_k": [
+          0.71826,
+          0.98967,
+          0.93833,
+          0.73731,
+          0.95705,
+          0.95356,
+          0.66008,
+          0.62361
+        ],
+        "e_k": [
+          0.28174,
+          0.01033,
+          0.06167,
+          0.26269,
+          0.04295,
+          0.04644,
+          0.33992,
+          0.37639
+        ],
+        "T_k": [
+          161.5565,
+          483.7826,
+          404.7828,
+          177.1333,
+          432.5136,
+          427.2478,
+          119.5575,
+          97.2629
+        ],
+        "min_class_acc": 0.6236068895643364,
+        "min_T_k": 97.26291958706958,
+        "n_failed": 0,
+        "n_abstain": 0,
+        "confusion": [
+          [
+            2297,
+            23,
+            83,
+            541,
+            29,
+            22,
+            92,
+            111,
+            0,
+            0
+          ],
+          [
+            17,
+            2778,
+            3,
+            5,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            66,
+            2,
+            2617,
+            38,
+            6,
+            2,
+            24,
+            34,
+            0,
+            0
+          ],
+          [
+            259,
+            7,
+            92,
+            1757,
+            33,
+            23,
+            117,
+            95,
+            0,
+            0
+          ],
+          [
+            31,
+            1,
+            4,
+            24,
+            2295,
+            34,
+            1,
+            8,
+            0,
+            0
+          ],
+          [
+            22,
+            0,
+            3,
+            34,
+            40,
+            2320,
+            10,
+            4,
+            0,
+            0
+          ],
+          [
+            55,
+            129,
+            19,
+            81,
+            4,
+            6,
+            1336,
+            394,
+            0,
+            0
+          ],
+          [
+            103,
+            1,
+            20,
+            156,
+            6,
+            7,
+            450,
+            1231,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "preds_file": "experiments/preds/20261110-latency-kernel.npz",
+    "latency_colab_us_measured": 27.773333333333337,
+    "latency_colab_us_measured_source": "Colab harness on val, same-session A/B, 3 rounds with rotating order (colab_eval_e954bdb)",
+    "colab_ab_harness_val_us": {
+      "e954bdb_3_rounds_rotating": {
+        "ref_previous_kernel": [
+          30.4,
+          31.43,
+          30.07
+        ],
+        "fast_f64_B": [
+          28.44,
+          29.67,
+          29.06
+        ],
+        "fast_f32_C_delivered": [
+          27.53,
+          26.98,
+          28.81
+        ]
+      },
+      "order": [
+        [
+          "ref",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "ref"
+        ],
+        [
+          "C",
+          "ref",
+          "B"
+        ]
+      ],
+      "score_ratio_vs_ref_sqrt_law": {
+        "ref_previous_kernel": 1.0,
+        "fast_f64_B": 1.0267725100099576,
+        "fast_f32_C_delivered": 1.050226868936516
+      }
+    },
+    "local_bench_median_us_m3_interleaved": {
+      "ref_previous_kernel": 7.47,
+      "fast_f64_B": 5.71,
+      "fast_f32_C_delivered": 5.68
+    },
+    "identical_predictions_rows_vs_ref": {
+      "val": 20006,
+      "val_shifted": 20006,
+      "test_demo_labels_not_used": 400
+    }
+  },
+  "decision": "adopt",
+  "notes": "Colab same-session A/B in experiments/colab/colab_eval_e954bdb.json (3 rounds, rotating order); predictions identical to 20261110-latency-wrapper"
+}

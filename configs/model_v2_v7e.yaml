@@ -1,0 +1,19 @@
+# 20261111-v7r-economy E3: V7r minus per-channel diffmom/moments/zcr/acfsq8, MiniRocket and acfsq(s01) 32/64
+model: v2
+features: configs/features_v2_v7e.json
+hidden: 64
+seed: 0
+split_seed: 0                         # tsclf.data.splits.calib_split
+shift_config: configs/shift_v1.yaml
+train_copies:
+  - {clean: true}                     # channel swaps undone
+  - {noise_factor: 0.6, seed: 301}    # M4's copies
+  - {noise_factor: 1.4, seed: 302}
+  - {noise_factor: 0.4, seed: 303}    # R2: seven more, factors around (not at) 1.0
+  - {noise_factor: 0.5, seed: 304}
+  - {noise_factor: 0.7, seed: 305}
+  - {noise_factor: 0.8, seed: 306}
+  - {noise_factor: 1.2, seed: 307}
+  - {noise_factor: 1.3, seed: 308}
+  - {noise_factor: 1.6, seed: 309}
+kernel_options: {fast_fill: true, fuse_lags: true, chan_loops: true, fuse_more: true}   # A/B 769606c, adf9f0a, de21280, a879b4b

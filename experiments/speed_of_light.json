@@ -1,0 +1,82 @@
+{
+  "n_max": 3895896.696138018,
+  "binding_cap_for_fast_models": "COLAB: wall clock (1800 s) at ~462 us/sample of scored wall time -> N <= 3.90 M, binds for t_bar < 15.4 us. Locally (Apple M3, 40 us/sample) the 10M cap bound below 6 us instead",
+  "overhead_us_per_sample_local": 40.177030620000004,
+  "sample_wait_us_per_sample_local": 11.77080425,
+  "measured_on": "local (Apple M3, file producer) + Colab (colab_eval_5c4eac2)",
+  "n_max_is": "ESTIMATE, not a bound: measured in Colab with the file producer on val.npz in one 9 s run of the v0 model. Two biases of opposite sign: the official generator may add overhead (lower N), and the 462 us/sample include the model's own ~52 us, so a 15 us model would see ~425 us/sample (N ~4.2 M, threshold ~14 us). The extrapolation table is the LOCAL (Apple M3) one.",
+  "n_max_scenarios": {
+    "colab_wall_clock": 3895896.696138018,
+    "cap_10M": 10000000.0,
+    "colab_2x_overhead": 1947948.348069009
+  },
+  "scenario_notes": {
+    "colab_wall_clock": "primary: measured Colab wall time 462 us/sample -> 30 min cap",
+    "cap_10M": "optimistic: the overhead measured locally (40 us/sample), where the 10M cap binds",
+    "colab_2x_overhead": "pessimistic: the official generator doubles the Colab per-sample overhead"
+  },
+  "colab_measurement": {
+    "source": "experiments/colab/colab_eval_5c4eac2.json (v0 model, file producer, 2 vCPU)",
+    "runs": [
+      {
+        "run": "harness_val",
+        "n_scored": 20006,
+        "scored_wall_time_s": 9.243263569,
+        "model_time_s": 1.0455181149999988,
+        "wall_us_per_sample": 462.0245710786764
+      },
+      {
+        "run": "harness_test_demo",
+        "n_scored": 400,
+        "scored_wall_time_s": 0.189842508,
+        "model_time_s": 0.021211094000000003,
+        "wall_us_per_sample": 474.60627
+      }
+    ],
+    "wall_us_per_sample": 462.0245710786764,
+    "n_max_wall_clock": 3895896.696138018,
+    "t_bar_below_which_wall_clock_binds_us": 15.40081903595588
+  },
+  "extrapolation_local_apple_m3": {
+    "0.5us": {
+      "N": 10000000.0,
+      "binding": "max_samples",
+      "run_wall_min": 6.779505103333333
+    },
+    "1us": {
+      "N": 10000000.0,
+      "binding": "max_samples",
+      "run_wall_min": 6.862838436666666
+    },
+    "2us": {
+      "N": 10000000.0,
+      "binding": "max_samples",
+      "run_wall_min": 7.029505103333334
+    },
+    "6us": {
+      "N": 10000000.0,
+      "binding": "max_samples",
+      "run_wall_min": 7.69617177
+    },
+    "10us": {
+      "N": 5999999.999999999,
+      "binding": "predict_budget",
+      "run_wall_min": 5.017703061999999
+    },
+    "20us": {
+      "N": 2999999.9999999995,
+      "binding": "predict_budget",
+      "run_wall_min": 3.0088515309999995
+    },
+    "100us": {
+      "N": 600000.0,
+      "binding": "predict_budget",
+      "run_wall_min": 1.4017703062
+    },
+    "1000us": {
+      "N": 60000.0,
+      "binding": "predict_budget",
+      "run_wall_min": 1.04017703062
+    }
+  }
+}

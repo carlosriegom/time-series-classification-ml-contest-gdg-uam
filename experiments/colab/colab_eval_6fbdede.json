@@ -1,0 +1,124 @@
+{
+ "note": "Abridged transcription of colab_eval_6fbdede.json (pasted by the user). The Colab cell had main's AB_MODELS (V6c vs model.py = V7r), not the branch's V7r vs E3: a second Intel check of V7r vs V6c, NOT the E3 A/B.",
+ "repo": "(private development repository; git_sha refers to it)",
+ "ref": "exp/20261111-v7r-economy",
+ "git_sha": "6fbdede1edb33105e829b7a49f6bfa4b62054c39",
+ "date": "2026-11-11T21:10:40+00:00",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz (KVM, 2 vCPU, L2 256 KiB)",
+ "harness_val": {
+  "model": "model.py (V7r)",
+  "accuracy_all": 0.8790862741177646,
+  "latency_mean_us": 33.22,
+  "setup_time_s": 23.97,
+  "status": "ok"
+ },
+ "harness_test_demo": {
+  "model": "model.py (V7r)",
+  "accuracy_all": 0.83,
+  "latency_mean_us": 34.95,
+  "setup_time_s": 24.17,
+  "status": "ok"
+ },
+ "latency_ab": [
+  {
+   "model": "baselines/v6_compact/model.py",
+   "round": 0,
+   "latency_mean_us": 33.0378866340098,
+   "latency_median_us": 30.633,
+   "latency_p99_us": 69.69535,
+   "n_scored": 20006,
+   "accuracy_all": 0.8574927521743477,
+   "status": "ok"
+  },
+  {
+   "model": "model.py",
+   "round": 0,
+   "latency_mean_us": 35.02004343696891,
+   "latency_median_us": 33.009,
+   "latency_p99_us": 72.65385,
+   "n_scored": 20006,
+   "accuracy_all": 0.8790862741177646,
+   "status": "ok"
+  },
+  {
+   "model": "model.py",
+   "round": 1,
+   "latency_mean_us": 34.54039243227031,
+   "latency_median_us": 32.181,
+   "latency_p99_us": 73.9243,
+   "n_scored": 20006,
+   "accuracy_all": 0.8790862741177646,
+   "status": "ok"
+  },
+  {
+   "model": "baselines/v6_compact/model.py",
+   "round": 1,
+   "latency_mean_us": 36.99947465760272,
+   "latency_median_us": 30.854,
+   "latency_p99_us": 121.9815,
+   "n_scored": 20006,
+   "accuracy_all": 0.8574927521743477,
+   "status": "ok"
+  },
+  {
+   "model": "baselines/v6_compact/model.py",
+   "round": 2,
+   "latency_mean_us": 33.64639868039588,
+   "latency_median_us": 31.229,
+   "latency_p99_us": 73.1445,
+   "n_scored": 20006,
+   "accuracy_all": 0.8574927521743477,
+   "status": "ok"
+  },
+  {
+   "model": "model.py",
+   "round": 2,
+   "latency_mean_us": 35.16086534039788,
+   "latency_median_us": 33.0525,
+   "latency_p99_us": 75.32465,
+   "n_scored": 20006,
+   "accuracy_all": 0.8790862741177646,
+   "status": "ok"
+  },
+  {
+   "model": "model.py",
+   "round": 3,
+   "latency_mean_us": 36.25035864240728,
+   "latency_median_us": 33.5135,
+   "latency_p99_us": 76.7693,
+   "n_scored": 20006,
+   "accuracy_all": 0.8790862741177646,
+   "status": "ok"
+  },
+  {
+   "model": "baselines/v6_compact/model.py",
+   "round": 3,
+   "latency_mean_us": 34.304619064280715,
+   "latency_median_us": 32.2415,
+   "latency_p99_us": 74.0267,
+   "n_scored": 20006,
+   "accuracy_all": 0.8574927521743477,
+   "status": "ok"
+  },
+  {
+   "model": "baselines/v6_compact/model.py",
+   "round": 4,
+   "latency_mean_us": 33.08467654703589,
+   "latency_median_us": 30.781,
+   "latency_p99_us": 69.5199,
+   "n_scored": 20006,
+   "accuracy_all": 0.8574927521743477,
+   "status": "ok"
+  },
+  {
+   "model": "model.py",
+   "round": 4,
+   "latency_mean_us": 35.11713440967711,
+   "latency_median_us": 32.8015,
+   "latency_p99_us": 77.11735,
+   "n_scored": 20006,
+   "accuracy_all": 0.8790862741177646,
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "reference": "M4",
+  "env": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "n_cpus": 2,
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "numba": "0.64.0",
+    "threads_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "git_sha": "8229bcb8decf75fd334b24eeff39be8024ed0494",
+  "data": "/content/repo/data/val_shifted.npz",
+  "n_calls": 10000,
+  "rounds": 5,
+  "wall_s": 28.76872281299984,
+  "models": {
+    "M4": {
+      "mean_us": 9.777683300000001,
+      "p50_us": 9.619,
+      "p99_us": 22.143300000000007,
+      "round_means_us": [
+        9.5805,
+        9.7777,
+        9.5335,
+        10.1403,
+        10.5605
+      ],
+      "delta_vs_ref_us": 0.0,
+      "delta_range_us": [
+        0.0,
+        0.0
+      ]
+    },
+    "S0_trained": {
+      "mean_us": 10.030293299999999,
+      "p50_us": 9.807,
+      "p99_us": 22.407700000000016,
+      "round_means_us": [
+        9.9824,
+        10.5332,
+        9.8371,
+        10.5734,
+        10.0303
+      ],
+      "delta_vs_ref_us": 0.40183329999999984,
+      "delta_range_us": [
+        -0.5302468000000022,
+        0.755511799999999
+      ]
+    }
+  }
+}

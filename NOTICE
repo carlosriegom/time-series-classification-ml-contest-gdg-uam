@@ -1,0 +1,12 @@
+Time-series classification under a latency budget
+Winning solution of the GDG on Campus UAM ML Contest (2026)
+
+Copyright 2026 José Carlos Riego and Alberto Lara García
+
+This product includes software developed by José Carlos Riego and Alberto Lara García
+(https://github.com/carlosriegom/time-series-classification-ml-contest-gdg-uam).
+
+The contest materials (official harness, competition API and data) are by GDG on Campus UAM
+(https://github.com/GDG-UAM/ml-contest-materials). This repository references them as a git
+submodule (contest/) and downloads the data from their release; they are not covered by the
+Apache License of this repository.

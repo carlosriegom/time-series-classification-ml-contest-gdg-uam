@@ -1,0 +1,158 @@
+{
+  "repo": "(private development repository; git_sha refers to it)",
+  "ref": "chore/colab-factor",
+  "git_sha": "5c4eac2057eb9f7d4ea3c9b40f5894054fb5fbf8",
+  "date": "2026-11-05T22:59:27+00:00",
+  "versions_preinstalled": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "numba": "0.64.0"
+  },
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nCPU family:                              6\nModel:                                   79\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4399.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                256 KiB (1 instance)\nL3 cache:                                55 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable; SMT Host state unknown\nVulnerability Meltdown:                  Vulnerable\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected",
+  "nproc": "2",
+  "pip_install_log": [],
+  "versions_after_install": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "numba": "0.64.0"
+  },
+  "have_numba": true,
+  "suite": {
+    "label": "colab",
+    "date": "2026-11-05T23:05:21",
+    "git_sha": "5c4eac2057eb9f7d4ea3c9b40f5894054fb5fbf8",
+    "environment": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "n_cpus": 2,
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "numba": "0.64.0",
+      "threads_env": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "suite": {
+      "empty_python_call": {
+        "n_calls": 20000,
+        "mean_us": 0.1455313,
+        "p50_us": 0.138,
+        "p99_us": 0.197,
+        "max_us": 11.199,
+        "repeats": 5
+      },
+      "numpy_mean_4x256": {
+        "n_calls": 20000,
+        "mean_us": 10.89746115,
+        "p50_us": 10.451,
+        "p99_us": 19.74410999999998,
+        "max_us": 160.836,
+        "repeats": 5
+      },
+      "numba_nan_mean_4x256": {
+        "n_calls": 20000,
+        "mean_us": 2.6544851499999997,
+        "p50_us": 2.596,
+        "p99_us": 3.403,
+        "max_us": 25.979,
+        "repeats": 5
+      },
+      "numba_100_trees_depth6": {
+        "n_calls": 20000,
+        "mean_us": 9.06957155,
+        "p50_us": 8.88,
+        "p99_us": 16.30501,
+        "max_us": 45.994,
+        "repeats": 5
+      }
+    }
+  },
+  "model_bench": {
+    "path": "model.py",
+    "data": "data/val.npz",
+    "setup_s": 3.563555191999967,
+    "n_calls": 100000,
+    "mean_us": 31.79320195,
+    "p50_us": 29.552,
+    "p99_us": 67.33607999999995,
+    "max_us": 2273.885,
+    "pooled_mean_us": 30.494511600000003,
+    "repeat_means_us": [
+      26.17651515,
+      32.1997808,
+      31.79320195,
+      32.15882165,
+      30.14423845
+    ],
+    "repeat_rel_sd": 0.08381789368546394,
+    "repeats": 5,
+    "calls_per_repeat": 20000
+  },
+  "harness_test_demo": {
+    "checksum_warning": false,
+    "score": 0.7171775242993297,
+    "n_scored": 400,
+    "accuracy_all": 0.595,
+    "end_reason": "stream_exhausted",
+    "latency_s": {
+      "mean": 5.3027734999999996e-05,
+      "median": 5.0837499999999996e-05,
+      "p95": 7.967969999999996e-05,
+      "p99": 9.624733e-05,
+      "max": 0.000102834
+    },
+    "setup_time_s": 4.937266797,
+    "wall_time_s": 5.255697858,
+    "scored_wall_time_s": 0.189842508,
+    "model_time_s": 0.021211094000000003,
+    "n_exception": 0,
+    "n_invalid": 0,
+    "n_soft_timeout": 0,
+    "n_hard_timeout": 0,
+    "per_class_accuracy": [
+      0.5,
+      0.98,
+      0.86,
+      0.6,
+      0.56,
+      0.42,
+      0.22,
+      0.62
+    ],
+    "status": "ok"
+  },
+  "harness_val": {
+    "checksum_warning": false,
+    "score": 16.163300588290085,
+    "n_scored": 20006,
+    "accuracy_all": 0.74592622213336,
+    "end_reason": "stream_exhausted",
+    "latency_s": {
+      "mean": 5.226022768169549e-05,
+      "median": 4.9342e-05,
+      "p95": 8.0901e-05,
+      "p99": 9.567620000000001e-05,
+      "max": 0.001560172
+    },
+    "setup_time_s": 6.011994899,
+    "wall_time_s": 15.458971216,
+    "scored_wall_time_s": 9.243263569,
+    "model_time_s": 1.0455181149999988,
+    "n_exception": 0,
+    "n_invalid": 0,
+    "n_soft_timeout": 0,
+    "n_hard_timeout": 0,
+    "per_class_accuracy": [
+      0.6519699812382739,
+      0.9882436765229783,
+      0.9641448547866619,
+      0.7851447754930759,
+      0.5846538782318599,
+      0.5384299219071106,
+      0.700098814229249,
+      0.6965552178318136
+    ],
+    "status": "ok"
+  }
+}

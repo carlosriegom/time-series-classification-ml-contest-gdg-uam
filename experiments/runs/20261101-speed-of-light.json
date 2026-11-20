@@ -1,0 +1,101 @@
+{
+  "id": "20261101-speed-of-light",
+  "date": "2026-11-01T18:14:02",
+  "git_sha": "603532817fc3dea34e06fb96362ad9c6b0ec27e5",
+  "git_dirty": false,
+  "branch": "feat/bootstrap",
+  "kind": "measurement",
+  "hypothesis": "harness overhead bounds N for us-scale models",
+  "prereg": "experiments/prereg/20261101-speed-of-light.md",
+  "config": {
+    "model": "model.py (placeholder)",
+    "time_budget_s": 20,
+    "sources": [
+      "data/val.npz",
+      "data/train_100k.npz"
+    ]
+  },
+  "metrics": {
+    "summary": "harness overhead 40.2 us/sample local; 10M cap binds for t<6us (run ~7 min wall)",
+    "overhead_us_per_sample": 40.177030620000004,
+    "placeholder_latency_mean_us": 0.10073021000000001,
+    "harness_val_budget20": {
+      "n_scored": 20006,
+      "end_reason": "stream_exhausted",
+      "scored_wall_time_s": 0.866647292,
+      "wall_time_s": 3.967379875,
+      "model_time_s": 0.0018953219999996932,
+      "sample_wait_s": 0.28842129,
+      "generation_time_s": 0.5615002940000005,
+      "latency_s": {
+        "mean": 9.473767869639108e-08,
+        "median": 8.3e-08,
+        "p95": 1.67e-07,
+        "p99": 2.09e-07,
+        "max": 7.333e-06
+      },
+      "setup_time_s": 3.057091
+    },
+    "harness_train100k_budget20": {
+      "n_scored": 100000,
+      "end_reason": "stream_exhausted",
+      "scored_wall_time_s": 4.027776083,
+      "wall_time_s": 4.338183042,
+      "model_time_s": 0.01007302099999514,
+      "sample_wait_s": 1.177080425,
+      "generation_time_s": 2.4124050279999163,
+      "latency_s": {
+        "mean": 1.0073021000000001e-07,
+        "median": 8.4e-08,
+        "p95": 1.67e-07,
+        "p99": 2.09e-07,
+        "max": 8.666e-06
+      },
+      "setup_time_s": 0.285326209
+    },
+    "extrapolation": {
+      "0.5us": {
+        "N": 10000000.0,
+        "binding": "max_samples",
+        "run_wall_min": 6.779505103333333
+      },
+      "1us": {
+        "N": 10000000.0,
+        "binding": "max_samples",
+        "run_wall_min": 6.862838436666666
+      },
+      "2us": {
+        "N": 10000000.0,
+        "binding": "max_samples",
+        "run_wall_min": 7.029505103333334
+      },
+      "6us": {
+        "N": 10000000.0,
+        "binding": "max_samples",
+        "run_wall_min": 7.69617177
+      },
+      "10us": {
+        "N": 5999999.999999999,
+        "binding": "predict_budget",
+        "run_wall_min": 5.017703061999999
+      },
+      "20us": {
+        "N": 2999999.9999999995,
+        "binding": "predict_budget",
+        "run_wall_min": 3.0088515309999995
+      },
+      "100us": {
+        "N": 600000.0,
+        "binding": "predict_budget",
+        "run_wall_min": 1.4017703062
+      },
+      "1000us": {
+        "N": 60000.0,
+        "binding": "predict_budget",
+        "run_wall_min": 1.04017703062
+      }
+    }
+  },
+  "decision": "reference",
+  "notes": "Local only. Repeat in Colab. File producer, not the official generator."
+}

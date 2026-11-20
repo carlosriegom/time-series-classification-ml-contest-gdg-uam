@@ -1,0 +1,196 @@
+{
+  "note": "Abridged transcription of colab_eval_1942ec7.json (sent by the user): lscpu (except the CPU line), the micro-benchmark suite and the model_bench histogram omitted; all latency_ab rows and harness summaries kept.",
+  "repo": "(private development repository; git_sha refers to it)",
+  "ref": "exp/20261112-lean-predict",
+  "git_sha": "1942ec7f6df7ceb23e4236dfe2d841e821dda6f0",
+  "date": "2026-11-12T02:22:32+00:00",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz (family 6 model 79 = Broadwell, AVX2 no AVX-512; KVM, 2 vCPU, L1d/L1i 32 KiB, L2 256 KiB)",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "numba": "0.64.0",
+    "pip_install_log": []
+  },
+  "model_bench": {
+    "path": "model.py",
+    "data": "data/val.npz",
+    "setup_s": 15.749583803999997,
+    "n_calls": 100000,
+    "mean_us": 8.83572855,
+    "p50_us": 8.39,
+    "p99_us": 16.72712999999993,
+    "max_us": 191.479,
+    "pooled_mean_us": 8.87624775,
+    "repeat_means_us": [
+      9.01963675,
+      8.717600200000001,
+      8.83572855,
+      8.7216217,
+      9.086651550000001
+    ]
+  },
+  "harness_test_demo": {
+    "checksum_warning": false,
+    "score": 3.492281119717034,
+    "n_scored": 400,
+    "accuracy_all": 0.83,
+    "end_reason": "stream_exhausted",
+    "latency_s": {
+      "mean": 2.36523525e-05,
+      "median": 2.2369999999999998e-05,
+      "p95": 3.499094999999999e-05,
+      "p99": 4.2936559999999995e-05,
+      "max": 0.000110719
+    },
+    "setup_time_s": 16.564955245,
+    "n_exception": 0,
+    "n_invalid": 0,
+    "n_soft_timeout": 0,
+    "n_hard_timeout": 0,
+    "per_class_accuracy": [
+      0.72,
+      0.98,
+      0.98,
+      0.84,
+      0.98,
+      0.92,
+      0.64,
+      0.58
+    ],
+    "status": "ok"
+  },
+  "harness_val": {
+    "checksum_warning": false,
+    "score": 30.468042329835225,
+    "n_scored": 20006,
+    "accuracy_all": 0.8816854943516945,
+    "end_reason": "stream_exhausted",
+    "latency_s": {
+      "mean": 2.299261676497051e-05,
+      "median": 2.1844e-05,
+      "p95": 3.0990250000000004e-05,
+      "p99": 4.154355000000001e-05,
+      "max": 0.000937276
+    },
+    "setup_time_s": 15.665804325,
+    "scored_wall_time_s": 8.774676481,
+    "model_time_s": 0.4599902909999986,
+    "n_exception": 0,
+    "n_invalid": 0,
+    "n_soft_timeout": 0,
+    "n_hard_timeout": 0,
+    "status": "ok"
+  },
+  "latency_ab": [
+    {
+      "model": "model.py",
+      "round": 0,
+      "latency_mean_us": 23.22724267719684,
+      "latency_median_us": 21.988,
+      "latency_p99_us": 42.54975000000013,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/lean_predict/model.py",
+      "round": 0,
+      "latency_mean_us": 20.745495601319604,
+      "latency_median_us": 19.9205,
+      "latency_p99_us": 39.21885000000002,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/lean_predict/model.py",
+      "round": 1,
+      "latency_mean_us": 20.803007147855645,
+      "latency_median_us": 20.160999999999998,
+      "latency_p99_us": 38.33055000000001,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "round": 1,
+      "latency_mean_us": 22.889427271818455,
+      "latency_median_us": 21.959,
+      "latency_p99_us": 40.515350000000055,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "round": 2,
+      "latency_mean_us": 23.577559482155355,
+      "latency_median_us": 22.317999999999998,
+      "latency_p99_us": 43.65255000000002,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/lean_predict/model.py",
+      "round": 2,
+      "latency_mean_us": 20.944383135059482,
+      "latency_median_us": 20.101,
+      "latency_p99_us": 37.73325000000003,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/lean_predict/model.py",
+      "round": 3,
+      "latency_mean_us": 20.807420273917824,
+      "latency_median_us": 20.0995,
+      "latency_p99_us": 38.22520000000002,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "round": 3,
+      "latency_mean_us": 22.821975007497752,
+      "latency_median_us": 21.996499999999997,
+      "latency_p99_us": 40.960450000000066,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "model.py",
+      "round": 4,
+      "latency_mean_us": 23.271062581225635,
+      "latency_median_us": 22.25,
+      "latency_p99_us": 43.22185,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    },
+    {
+      "model": "baselines/lean_predict/model.py",
+      "round": 4,
+      "latency_mean_us": 22.033496800959714,
+      "latency_median_us": 21.028,
+      "latency_p99_us": 41.47700000000007,
+      "n_scored": 20006,
+      "accuracy_all": 0.8816854943516945,
+      "score": 30.468042329835225,
+      "status": "ok"
+    }
+  ]
+}

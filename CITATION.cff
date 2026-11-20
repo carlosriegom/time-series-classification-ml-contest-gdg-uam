@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or build on its methods, please cite it as below."
+title: "Time-series classification under a latency budget: winning solution of the GDG on Campus UAM ML Contest 2026"
+type: software
+authors:
+  - family-names: Riego
+    given-names: José Carlos
+  - family-names: Lara García
+    given-names: Alberto
+repository-code: "https://github.com/carlosriegom/time-series-classification-ml-contest-gdg-uam"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-12-08"
+keywords:
+  - time-series classification
+  - latency
+  - numba
+  - distribution shift
+  - knowledge distillation
+  - machine learning competition
